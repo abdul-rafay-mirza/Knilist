@@ -8,7 +8,7 @@
 
 ## About
 
-Knilist *(pronounced as **kay-nee-list**)* is an Unofficial Anilist client for Linux written in QML Kirigami + Python.
+Knilist *(pronounced as **kay-nee-list**)* is an Unofficial AniList client for Linux and Windows written in QML Kirigami + Python.
 
 ## Features
 - View Anime List and Manga List using interactive cards
@@ -70,7 +70,15 @@ Knilist *(pronounced as **kay-nee-list**)* is an Unofficial Anilist client for L
 
 ## Installation
 
-### Option A: Arch Linux (No AUR required)
+### Option A: Windows (prebuilt executable)
+
+1. Download the latest `Knilist.exe` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest).
+
+2. Run `Knilist.exe`. No installation or Python is required.
+
+> **Note:** The Windows executable is unsigned, so Windows SmartScreen may show a warning — choose **More info → Run anyway** if you trust the build. The first launch may take a few seconds while the single-file bundle unpacks itself. To open opening/ending songs, install [MPV](https://mpv.io/) or VLC and make sure it is on your `PATH`.
+
+### Option B: Arch Linux (No AUR required)
 
 1. Clone the repository to your local machine in `~/Projects`.
 
@@ -95,7 +103,7 @@ makepkg -si
 
 It should now show up in your application launcher as **Knilist**.
 
-### Option B: Flatpak (any distro)
+### Option C: Flatpak (any Linux distro)
 
 1. Make sure Flathub is added (needed for runtime dependencies):
 ```
@@ -117,6 +125,9 @@ flatpak run com.github.abdulrafaymirza.knilist
 
 ## Uninstall
 
+### Windows
+Delete `Knilist.exe`. Your saved AniList login token is stored in Windows Credential Manager under the service name `knilist` if you want to remove it manually.
+
 ### Arch Linux (pacman)
 To completely uninstall the application, either run the uninstall script (recommended):
 ```
@@ -133,6 +144,9 @@ flatpak uninstall com.github.abdulrafaymirza.knilist
 ```
 
 ## Updating:
+
+### Windows
+Download the newest `Knilist.exe` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest) and replace the old executable.
 
 ### Arch
 Just run (easiest, recommended):
@@ -164,12 +178,15 @@ uninstall using:
 pipx uninstall knilist
 ```
 
+Windows builds are produced with PyInstaller using the spec files in `windows/`, and are also built automatically by GitHub Actions via `.github/workflows/build-windows.yml`.
+
 ## Libraries and Assets Used
 - **PySide6, Kirigami, Kirigami Addons**
 - **python-requests** to do API requests
-- **python-keyring + python-secretstorage** to store Anilist Token
+- **python-keyring** (with SecretStorage on Linux / Windows Credential Manager on Windows) to store AniList Token
 - **AniList GraphQL API**
 - **animethemes.moe API**
+- **PyInstaller** to package the Windows executable
 - **MPV / VLC** are ***not*** bundled dependencies, just external players the app shells out to when the user clicks a theme song
 
 ## Planned Features
