@@ -43,6 +43,7 @@ jobs:
           mkdir -p "$SRC" "$BUILD" "$KDE_PREFIX"
 
           PREFIX_PATH="$(brew --prefix qtbase);$(brew --prefix qtdeclarative);$(brew --prefix qtsvg);$(brew --prefix qtshadertools);$(brew --prefix gettext);$KDE_PREFIX"
+          export QT_ADDITIONAL_PACKAGES_PREFIX_PATH="$(brew --prefix qtbase):$(brew --prefix qtdeclarative):$(brew --prefix qtsvg):$(brew --prefix qtshadertools):$(brew --prefix gettext):$KDE_PREFIX"
           export PATH="$(brew --prefix gettext)/bin:$(brew --prefix qtbase)/bin:$PATH"
           export PKG_CONFIG_PATH="$(brew --prefix gettext)/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
           export CPPFLAGS="-I$(brew --prefix gettext)/include"
@@ -61,6 +62,7 @@ jobs:
             cmake -S "$SRC/$name" -B "$BUILD/$name" -G Ninja \
               -DCMAKE_BUILD_TYPE=Release \
               -DCMAKE_PREFIX_PATH="$PREFIX_PATH" \
+              -DQT_ADDITIONAL_PACKAGES_PREFIX_PATH="$PREFIX_PATH" \
               -DCMAKE_INSTALL_PREFIX="$KDE_PREFIX" \
               -DCMAKE_INSTALL_LIBDIR=lib \
               -DKDE_INSTALL_LIBDIR=lib \
