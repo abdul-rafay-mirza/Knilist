@@ -130,15 +130,12 @@ jobs:
           find "$KDE_PREFIX" -maxdepth 3 -type d | sort | head -80
           find "$KDE_PREFIX" -name qmldir -path '*org/kde*' | sort
 
-      - name: Fetch Breeze icon resource
-        run: |
-          set -euo pipefail
-          mkdir -p build-mac/bundle_icons
-          curl -fsSL --retry 3 -o /tmp/breeze.pkg.tar.zst \
-            "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-breeze-icons-6.33.0-1-any.pkg.tar.zst"
-          tar -xf /tmp/breeze.pkg.tar.zst -C /tmp ucrt64/bin/data/icontheme.rcc
-          cp /tmp/ucrt64/bin/data/icontheme.rcc build-mac/bundle_icons/icontheme.rcc
-          ls -lh build-mac/bundle_icons
+      - name: Save KDE Frameworks cache immediately
+        if: steps.kde-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ github.workspace }}/kde
+          key: kde-frameworks-macos-15-arm64-6.33.0-v1
 
       - name: Stage application sources
         run: |

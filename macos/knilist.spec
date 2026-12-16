@@ -38,10 +38,10 @@ datas = [
     (qml_org_kde, "PySide6/Qt/qml/org/kde"),
 ]
 
-# Compiled Breeze icon theme resource(s) placed here by the build workflow.
-bundle_icons = os.path.join(BUILD_ROOT, "bundle_icons")
-if os.path.isdir(bundle_icons) and os.listdir(bundle_icons):
-    datas.append((bundle_icons, "share/icons"))
+# Compiled Breeze icon theme resource.
+icon_rcc = os.path.join(BASE, "icontheme.rcc")
+if os.path.isfile(icon_rcc):
+    datas.append((icon_rcc, "share/icons"))
 
 from PyInstaller.utils.hooks import collect_data_files, copy_metadata
 
