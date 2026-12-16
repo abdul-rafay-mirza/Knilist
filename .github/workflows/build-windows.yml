@@ -1,0 +1,62 @@
+name: Build Windows Executable
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up MSYS2 UCRT64 with Qt6, PySide6, Kirigami and PyInstaller
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-requests
+            mingw-w64-ucrt-x86_64-python-keyring
+            mingw-w64-ucrt-x86_64-pyside6
+            mingw-w64-ucrt-x86_64-pyside6-tools
+            mingw-w64-ucrt-x86_64-qt6-declarative
+            mingw-w64-ucrt-x86_64-qt6-svg
+            mingw-w64-ucrt-x86_64-kirigami
+            mingw-w64-ucrt-x86_64-kirigami-addons
+            mingw-w64-ucrt-x86_64-qqc2-desktop-style
+            mingw-w64-ucrt-x86_64-breeze-icons
+            mingw-w64-ucrt-x86_64-pyinstaller
+
+      - name: Build single-file executable
+        run: |
+          mkdir -p build-win/stage/knilist
+          cp -r src/. build-win/stage/knilist/
+          find build-win/stage -name __pycache__ -type d -exec rm -rf {} +
+          python -m PyInstaller --noconfirm --clean \
+            --distpath build-win/dist \
+            --workpath build-win/work \
+            windows/knilist.spec
+
+      - name: Upload executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Knilist-Windows
+          path: build-win/dist/Knilist.exe
+
+      - name: Upload executable to release
+        if: github.event_name == 'release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.event.release.tag_name }}" build-win/dist/Knilist.exe --clobber

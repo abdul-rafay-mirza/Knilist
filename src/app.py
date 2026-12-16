@@ -4,9 +4,10 @@ import sys
 import signal
 import threading
 from importlib.resources import files
+from pathlib import Path
 
 from PySide6.QtGui  import QGuiApplication, QIcon
-from PySide6.QtCore import QUrl, QSettings
+from PySide6.QtCore import QUrl, QSettings, QResource
 from PySide6.QtQml  import QQmlApplicationEngine
 from PySide6.QtWidgets import QApplication
 
@@ -18,12 +19,53 @@ from .settings import Settings
 from .about import About
 
 
+def _configure_frozen_runtime():
+    """Point Qt at the plugins/QML modules bundled by PyInstaller on Windows."""
+    if not getattr(sys, "frozen", False):
+        return
+
+    bundle = Path(sys._MEIPASS)
+
+    for plugin_dir in (bundle / "qt6" / "plugins", bundle / "PySide6" / "plugins"):
+        if plugin_dir.is_dir():
+            os.environ.setdefault("QT_PLUGIN_PATH", str(plugin_dir))
+            platforms = plugin_dir / "platforms"
+            if platforms.is_dir():
+                os.environ.setdefault("QT_QPA_PLATFORM_PLUGIN_PATH", str(platforms))
+            break
+
+    for qml_dir in (bundle / "qt6" / "qml", bundle / "PySide6" / "qml"):
+        if qml_dir.is_dir():
+            os.environ.setdefault("QML_IMPORT_PATH", str(qml_dir))
+            os.environ.setdefault("QML2_IMPORT_PATH", str(qml_dir))
+            break
+
+
 def main():
+    _configure_frozen_runtime()
+
     if not os.environ.get("QT_QUICK_CONTROLS_STYLE"):
         os.environ["QT_QUICK_CONTROLS_STYLE"] = "org.kde.desktop"
 
     app = QGuiApplication(sys.argv)
-    app.setWindowIcon(QIcon.fromTheme("com.github.abdulrafaymirza.knilist"))
+
+    icon = QIcon.fromTheme("com.github.abdulrafaymirza.knilist")
+    if icon.isNull():
+        icon_file = files("knilist").joinpath("icon", "knilist.png")
+        if icon_file.is_file():
+            icon = QIcon(str(icon_file))
+    app.setWindowIcon(icon)
+
+    if getattr(sys, "frozen", False):
+        icon_root = Path(sys._MEIPASS) / "share" / "icons"
+        registered_icons = False
+        for rcc_name in ("icontheme.rcc", "breeze-icons.rcc"):
+            rcc_file = icon_root / rcc_name
+            if rcc_file.is_file():
+                registered_icons |= bool(QResource.registerResource(str(rcc_file), "/breeze"))
+        if registered_icons:
+            QIcon.setThemeSearchPaths([":/"] + QIcon.themeSearchPaths())
+            QIcon.setThemeName("breeze")
 
     app.setOrganizationName("knilist")
     app.setApplicationName("config")
@@ -80,7 +122,7 @@ def main():
     engine.rootContext().setContextProperty("about", about)
 
     base_path = files("knilist").joinpath("qml", "Main.qml")
-    engine.load(QUrl(str(base_path)))
+    engine.load(QUrl.fromLocalFile(str(base_path)))
 
     if not engine.rootObjects():
         sys.exit(-1)
