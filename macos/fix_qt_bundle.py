@@ -131,6 +131,45 @@ def main():
             shutil.rmtree(root_fw)
         removed.append(name)
 
+    # PyInstaller flattens dependency paths to @rpath/<basename> and places a
+    # symlink at Contents/Frameworks/<basename> pointing at the actual nested
+    # framework binary. Those symlinks may still point into the Homebrew
+    # framework copies we just removed, so recreate them for every PySide6 Qt
+    # framework in the bundle.
+    relinked = 0
+    for qt_lib in (pyside_qt_lib, wheel_qt_lib):
+        if not qt_lib.is_dir():
+            continue
+        for fw_dir in sorted(qt_lib.glob("Qt*.framework")):
+            stem = fw_dir.name[: -len(".framework")]
+            # Framework binary is usually at Versions/Current/<stem>, with a
+            # top-level symlink <stem> inside the .framework directory.
+            candidates = [
+                frameworks / "PySide6" / "Qt" / "lib" / fw_dir.name / "Versions" / "Current" / stem,
+                pyside_qt_lib / fw_dir.name / "Versions" / "Current" / stem,
+                pyside_qt_lib / fw_dir.name / stem,
+            ]
+            target = next((c for c in candidates if c.is_file() and not c.is_symlink()), None)
+            if target is None:
+                continue
+            # Ensure a valid top-level Flattened symlink exists at Frameworks/<stem>.
+            link = frameworks / stem
+            if link.is_symlink() or link.is_file():
+                # Only replace if it does not already point at the PySide6 framework.
+                try:
+                    current = link.resolve()
+                except OSError:
+                    current = None
+                if current == target.resolve():
+                    continue
+                link.unlink()
+            elif link.exists():
+                continue
+            rel_target = os.path.relpath(target, frameworks)
+            link.symlink_to(rel_target)
+            relinked += 1
+    print(f"Recreated {relinked} top-level Qt framework symlinks")
+
     # 2. Find all real (non-symlink) Mach-O files in the bundle.
     macho_files = []
     seen_real = set()
