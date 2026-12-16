@@ -178,11 +178,11 @@ jobs:
             wait "$PID" || true
           else
             echo "Knilist.app exited early!"
-            cat /tmp/knilist-mac-test.log
+            sed "s|$APP|APP|g; s|$GITHUB_WORKSPACE|WORKSPACE|g" /tmp/knilist-mac-test.log | fold -w 180
             exit 1
           fi
           echo "App log:"
-          cat /tmp/knilist-mac-test.log || true
+          sed "s|$APP|APP|g; s|$GITHUB_WORKSPACE|WORKSPACE|g" /tmp/knilist-mac-test.log | fold -w 180 || true
 
       - name: Package app
         run: |

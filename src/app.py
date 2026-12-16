@@ -49,7 +49,13 @@ def main():
     _configure_frozen_runtime()
 
     if not os.environ.get("QT_QUICK_CONTROLS_STYLE"):
-        os.environ["QT_QUICK_CONTROLS_STYLE"] = "org.kde.desktop"
+        if sys.platform == "darwin":
+            # Qt Quick Controls' built-in Fusion style works reliably with
+            # Kirigami on macOS; org.kde.desktop relies on Qt private APIs
+            # that may not match between Qt builds.
+            os.environ["QT_QUICK_CONTROLS_STYLE"] = "Fusion"
+        else:
+            os.environ["QT_QUICK_CONTROLS_STYLE"] = "org.kde.desktop"
 
     app = QGuiApplication(sys.argv)
 
