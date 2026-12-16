@@ -84,7 +84,7 @@ Knilist *(pronounced as **kay-nee-list**)* is an Unofficial AniList client for L
 
 2. Open the DMG and drag `Knilist.app` into your Applications folder, then launch it. No installation of Python or Qt is required.
 
-> **Notes:** The macOS app currently requires **macOS 14+ on Apple Silicon (arm64)**. It is unsigned/not notarized, so on first launch you may need to right-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security**. To open opening/ending songs, install [MPV](https://mpv.io/) or VLC and make sure it is on your `PATH`.
+> **Notes:** The macOS app currently requires **macOS 15+ on Apple Silicon (arm64)**. It is unsigned/not notarized, so on first launch you may need to right-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security**. To open opening/ending songs, install [MPV](https://mpv.io/) or VLC and make sure it is on your `PATH`.
 
 ### Option C: Arch Linux (No AUR required)
 
