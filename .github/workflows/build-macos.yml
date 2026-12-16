@@ -40,7 +40,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/kde
-          key: kde-frameworks-macos-15-arm64-6.33.0-v1
+          key: kde-frameworks-macos-15-arm64-6.33.0-v2
 
       - name: Build KDE Frameworks (ECM, CoreAddons, I18n, Config, GuiAddons, ColorScheme, Kirigami, Addons, QQC2 Desktop Style)
         if: steps.kde-cache.outputs.cache-hit != 'true'
@@ -57,6 +57,27 @@ jobs:
           export CPPFLAGS="-I$(brew --prefix gettext)/include"
           export LDFLAGS="-L$(brew --prefix gettext)/lib"
 
+          # PySide6's bundled Qt is built without zstd resource support, while
+          # Homebrew Qt enables zstd. Force Homebrew's rcc to emit zlib-only
+          # resources so KDE Frameworks work with PySide6's QtCore.
+          RCC_BIN="$(brew --prefix qtbase)/bin/rcc"
+          if [ -f "$RCC_BIN" ] && [ ! -f "$RCC_BIN.real" ]; then
+            mv "$RCC_BIN" "$RCC_BIN.real"
+            cat > "$RCC_BIN" <<'WRAPPER'
+#!/bin/bash
+args=()
+for a in "$@"; do
+  [ "$a" = "--no-zstd" ] && has_no_zstd=1
+done
+if [ "${has_no_zstd:-0}" = "1" ]; then
+  exec "$(dirname "$0")/rcc.real" "$@"
+else
+  exec "$(dirname "$0")/rcc.real" --no-zstd "$@"
+fi
+WRAPPER
+            chmod +x "$RCC_BIN"
+          fi
+
           fetch() {
             local repo="$1" tag="$2" name="$3"
             mkdir -p "$SRC/$name"
@@ -71,6 +92,7 @@ jobs:
               -DCMAKE_BUILD_TYPE=Release \
               -DCMAKE_PREFIX_PATH="$PREFIX_PATH" \
               -DQT_ADDITIONAL_PACKAGES_PREFIX_PATH="$PREFIX_PATH" \
+              -DQT_FEATURE_zstd=OFF \
               -DCMAKE_INSTALL_PREFIX="$KDE_PREFIX" \
               -DCMAKE_INSTALL_LIBDIR=lib \
               -DKDE_INSTALL_LIBDIR=lib \
@@ -135,7 +157,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ github.workspace }}/kde
-          key: kde-frameworks-macos-15-arm64-6.33.0-v1
+          key: kde-frameworks-macos-15-arm64-6.33.0-v2
 
       - name: Stage application sources
         run: |
