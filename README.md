@@ -8,7 +8,7 @@
 
 ## About
 
-Knilist *(pronounced as **kay-nee-list**)* is an Unofficial AniList client for Linux and Windows written in QML Kirigami + Python.
+Knilist *(pronounced as **kay-nee-list**)* is an Unofficial AniList client for Linux, Windows and macOS written in QML Kirigami + Python.
 
 ## Features
 - View Anime List and Manga List using interactive cards
@@ -78,7 +78,15 @@ Knilist *(pronounced as **kay-nee-list**)* is an Unofficial AniList client for L
 
 > **Note:** The Windows executable is unsigned, so Windows SmartScreen may show a warning — choose **More info → Run anyway** if you trust the build. The first launch may take a few seconds while the single-file bundle unpacks itself. To open opening/ending songs, install [MPV](https://mpv.io/) or VLC and make sure it is on your `PATH`.
 
-### Option B: Arch Linux (No AUR required)
+### Option B: macOS (Apple Silicon)
+
+1. Download `Knilist-macOS-arm64.dmg` (or the `.zip`) from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest).
+
+2. Open the DMG and drag `Knilist.app` into your Applications folder, then launch it. No installation of Python or Qt is required.
+
+> **Notes:** The macOS app currently requires **macOS 14+ on Apple Silicon (arm64)**. It is unsigned/not notarized, so on first launch you may need to right-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security**. To open opening/ending songs, install [MPV](https://mpv.io/) or VLC and make sure it is on your `PATH`.
+
+### Option C: Arch Linux (No AUR required)
 
 1. Clone the repository to your local machine in `~/Projects`.
 
@@ -103,7 +111,7 @@ makepkg -si
 
 It should now show up in your application launcher as **Knilist**.
 
-### Option C: Flatpak (any Linux distro)
+### Option D: Flatpak (any Linux distro)
 
 1. Make sure Flathub is added (needed for runtime dependencies):
 ```
@@ -128,6 +136,9 @@ flatpak run com.github.abdulrafaymirza.knilist
 ### Windows
 Delete `Knilist.exe`. Your saved AniList login token is stored in Windows Credential Manager under the service name `knilist` if you want to remove it manually.
 
+### macOS
+Delete `Knilist.app` from Applications. Your saved AniList login token is stored in your macOS Keychain under the service name `knilist` if you want to remove it manually.
+
 ### Arch Linux (pacman)
 To completely uninstall the application, either run the uninstall script (recommended):
 ```
@@ -147,6 +158,9 @@ flatpak uninstall com.github.abdulrafaymirza.knilist
 
 ### Windows
 Download the newest `Knilist.exe` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest) and replace the old executable.
+
+### macOS
+Download the newest `Knilist-macOS-arm64.dmg` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest) and replace the old app in Applications.
 
 ### Arch
 Just run (easiest, recommended):
@@ -178,7 +192,7 @@ uninstall using:
 pipx uninstall knilist
 ```
 
-Windows builds are produced with PyInstaller using the spec files in `windows/`, and are also built automatically by GitHub Actions via `.github/workflows/build-windows.yml`.
+Windows and macOS builds are produced with PyInstaller using the spec files in `windows/` and `macos/`, and are also built automatically by GitHub Actions via `.github/workflows/build-windows.yml` and `.github/workflows/build-macos.yml`.
 
 ## Libraries and Assets Used
 - **PySide6, Kirigami, Kirigami Addons**
