@@ -97,6 +97,18 @@ jobs:
           fetch kcolorscheme v6.33.0 kcolorscheme
           build_fw kcolorscheme
 
+          fetch kwidgetsaddons v6.33.0 kwidgetsaddons
+          build_fw kwidgetsaddons
+
+          fetch karchive v6.33.0 karchive
+          build_fw karchive -DWITH_BZIP2=OFF -DWITH_LIBLZMA=OFF -DWITH_OPENSSL=OFF -DWITH_LIBZSTD=OFF
+
+          fetch kcrash v6.33.0 kcrash
+          build_fw kcrash -DWITH_X11=OFF
+
+          fetch kiconthemes v6.33.0 kiconthemes
+          build_fw kiconthemes -DUSE_BreezeIcons=OFF
+
           fetch kirigami v6.33.0 kirigami
           build_fw kirigami
 
