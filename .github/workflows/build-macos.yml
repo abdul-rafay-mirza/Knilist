@@ -35,7 +35,15 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install "PySide6==6.12.1" requests keyring pyinstaller
 
+      - name: Cache KDE Frameworks
+        id: kde-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/kde
+          key: kde-frameworks-macos-15-arm64-6.33.0-v1
+
       - name: Build KDE Frameworks (ECM, CoreAddons, I18n, Config, GuiAddons, ColorScheme, Kirigami, Addons, QQC2 Desktop Style)
+        if: steps.kde-cache.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           SRC="$GITHUB_WORKSPACE/build-mac/sources"
@@ -151,6 +159,13 @@ jobs:
           du -sh build-mac/dist/Knilist.app
           file build-mac/dist/Knilist.app/Contents/MacOS/Knilist
           otool -L build-mac/dist/Knilist.app/Contents/MacOS/Knilist | head -20
+
+      - name: Deduplicate Qt frameworks in app bundle
+        run: |
+          set -euo pipefail
+          python macos/fix_qt_bundle.py build-mac/dist/Knilist.app
+          du -sh build-mac/dist/Knilist.app
+          find build-mac/dist/Knilist.app/Contents/Frameworks -maxdepth 1 -name 'Qt*.framework' | head
 
       - name: Smoke-test app bundle
         run: |
