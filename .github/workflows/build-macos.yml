@@ -64,17 +64,17 @@ jobs:
           if [ -f "$RCC_BIN" ] && [ ! -f "$RCC_BIN.real" ]; then
             mv "$RCC_BIN" "$RCC_BIN.real"
             cat > "$RCC_BIN" <<'WRAPPER'
-#!/bin/bash
-args=()
-for a in "$@"; do
-  [ "$a" = "--no-zstd" ] && has_no_zstd=1
-done
-if [ "${has_no_zstd:-0}" = "1" ]; then
-  exec "$(dirname "$0")/rcc.real" "$@"
-else
-  exec "$(dirname "$0")/rcc.real" --no-zstd "$@"
-fi
-WRAPPER
+          #!/bin/bash
+          args=()
+          for a in "$@"; do
+            [ "$a" = "--no-zstd" ] && has_no_zstd=1
+          done
+          if [ "${has_no_zstd:-0}" = "1" ]; then
+            exec "$(dirname "$0")/rcc.real" "$@"
+          else
+            exec "$(dirname "$0")/rcc.real" --no-zstd "$@"
+          fi
+          WRAPPER
             chmod +x "$RCC_BIN"
           fi
 
