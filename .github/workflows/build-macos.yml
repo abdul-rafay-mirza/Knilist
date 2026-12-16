@@ -1,0 +1,186 @@
+name: Build macOS App
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      KDE_PREFIX: ${{ github.workspace }}/kde
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install build dependencies
+        run: |
+          uname -m
+          brew install cmake ninja gettext qtbase qtdeclarative qtsvg qtshadertools
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "PySide6==6.12.1" requests keyring pyinstaller
+
+      - name: Build KDE Frameworks (ECM, CoreAddons, I18n, Config, GuiAddons, ColorScheme, Kirigami, Addons, QQC2 Desktop Style)
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/build-mac/sources"
+          BUILD="$GITHUB_WORKSPACE/build-mac/build"
+          mkdir -p "$SRC" "$BUILD" "$KDE_PREFIX"
+
+          PREFIX_PATH="$(brew --prefix qtbase):$(brew --prefix qtdeclarative):$(brew --prefix qtsvg):$(brew --prefix qtshadertools):$(brew --prefix gettext):$KDE_PREFIX"
+          export PATH="$(brew --prefix gettext)/bin:$(brew --prefix qtbase)/bin:$PATH"
+          export PKG_CONFIG_PATH="$(brew --prefix gettext)/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+          export CPPFLAGS="-I$(brew --prefix gettext)/include"
+          export LDFLAGS="-L$(brew --prefix gettext)/lib"
+
+          fetch() {
+            local repo="$1" tag="$2" name="$3"
+            mkdir -p "$SRC/$name"
+            curl -fsSL "https://github.com/KDE/$repo/archive/refs/tags/$tag.tar.gz" \
+              | tar -xz -C "$SRC/$name" --strip-components=1
+          }
+
+          build_fw() {
+            local name="$1"; shift
+            echo "::group::Building $name"
+            cmake -S "$SRC/$name" -B "$BUILD/$name" -G Ninja \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_PREFIX_PATH="$PREFIX_PATH" \
+              -DCMAKE_INSTALL_PREFIX="$KDE_PREFIX" \
+              -DCMAKE_INSTALL_LIBDIR=lib \
+              -DKDE_INSTALL_LIBDIR=lib \
+              -DKDE_INSTALL_QMLDIR=lib/qml \
+              -DCMAKE_INSTALL_RPATH="$KDE_PREFIX/lib" \
+              -DBUILD_TESTING=OFF \
+              -DBUILD_EXAMPLES=OFF \
+              -DBUILD_PYTHON_BINDINGS=OFF \
+              -DBUILD_DESIGNERPLUGIN=OFF \
+              -DUSE_DBUS=OFF \
+              "$@"
+            cmake --build "$BUILD/$name" --parallel
+            cmake --install "$BUILD/$name"
+            echo "::endgroup::"
+          }
+
+          fetch extra-cmake-modules v6.33.0 extra-cmake-modules
+          build_fw extra-cmake-modules -DBUILD_HTML_DOCS=OFF -DBUILD_MAN_DOCS=OFF -DBUILD_QTHELP_DOCS=OFF
+
+          fetch kcoreaddons v6.33.0 kcoreaddons
+          build_fw kcoreaddons
+
+          fetch ki18n v6.33.0 ki18n
+          build_fw ki18n -DBUILD_WITH_QML=ON
+
+          fetch kconfig v6.33.0 kconfig
+          build_fw kconfig
+
+          fetch kguiaddons v6.33.0 kguiaddons
+          build_fw kguiaddons -DWITH_X11=OFF -DWITH_WAYLAND=OFF -DBUILD_GEO_SCHEME_HANDLER=OFF
+
+          fetch kcolorscheme v6.33.0 kcolorscheme
+          build_fw kcolorscheme
+
+          fetch kirigami v6.33.0 kirigami
+          build_fw kirigami
+
+          fetch kirigami-addons v1.16.2 kirigami-addons
+          build_fw kirigami-addons
+
+          fetch qqc2-desktop-style v6.33.0 qqc2-desktop-style
+          build_fw qqc2-desktop-style
+
+          echo "Installed KDE prefix:"
+          find "$KDE_PREFIX" -maxdepth 3 -type d | sort | head -80
+          find "$KDE_PREFIX" -name qmldir -path '*org/kde*' | sort
+
+      - name: Fetch Breeze icon resource
+        run: |
+          set -euo pipefail
+          mkdir -p build-mac/bundle_icons
+          curl -fsSL --retry 3 -o /tmp/breeze.pkg.tar.zst \
+            "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-breeze-icons-6.33.0-1-any.pkg.tar.zst"
+          tar -xf /tmp/breeze.pkg.tar.zst -C /tmp ucrt64/bin/data/icontheme.rcc
+          cp /tmp/ucrt64/bin/data/icontheme.rcc build-mac/bundle_icons/icontheme.rcc
+          ls -lh build-mac/bundle_icons
+
+      - name: Stage application sources
+        run: |
+          set -euo pipefail
+          rm -rf build-mac/stage
+          mkdir -p build-mac/stage/knilist
+          cp -R src/. build-mac/stage/knilist/
+          find build-mac/stage -name __pycache__ -type d -exec rm -rf {} +
+
+      - name: Build macOS app bundle
+        run: |
+          set -euo pipefail
+          python -m PyInstaller --noconfirm --clean \
+            --distpath build-mac/dist \
+            --workpath build-mac/work \
+            macos/knilist.spec
+          ls -la build-mac/dist
+          du -sh build-mac/dist/Knilist.app
+          file build-mac/dist/Knilist.app/Contents/MacOS/Knilist
+          otool -L build-mac/dist/Knilist.app/Contents/MacOS/Knilist | head -20
+
+      - name: Smoke-test app bundle
+        run: |
+          set -euo pipefail
+          APP="$GITHUB_WORKSPACE/build-mac/dist/Knilist.app"
+          export QT_QPA_PLATFORM=offscreen
+          "$APP/Contents/MacOS/Knilist" > /tmp/knilist-mac-test.log 2>&1 &
+          PID=$!
+          sleep 15
+          if kill -0 "$PID" 2>/dev/null; then
+            echo "Knilist.app launched and stayed running."
+            kill "$PID" || true
+            wait "$PID" || true
+          else
+            echo "Knilist.app exited early!"
+            cat /tmp/knilist-mac-test.log
+            exit 1
+          fi
+          echo "App log:"
+          cat /tmp/knilist-mac-test.log || true
+
+      - name: Package app
+        run: |
+          set -euo pipefail
+          cd build-mac/dist
+          ditto -c -k --keepParent Knilist.app Knilist-macOS-arm64.zip
+          hdiutil create -volname "Knilist" -srcfolder Knilist.app -ov -format UDZO Knilist-macOS-arm64.dmg
+          ls -lh
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Knilist-macOS-arm64
+          path: |
+            build-mac/dist/Knilist-macOS-arm64.zip
+            build-mac/dist/Knilist-macOS-arm64.dmg
+
+      - name: Upload to release
+        if: github.event_name == 'release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            build-mac/dist/Knilist-macOS-arm64.zip \
+            build-mac/dist/Knilist-macOS-arm64.dmg \
+            --clobber

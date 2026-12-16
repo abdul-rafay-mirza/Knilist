@@ -34,7 +34,11 @@ def _configure_frozen_runtime():
                 os.environ.setdefault("QT_QPA_PLATFORM_PLUGIN_PATH", str(platforms))
             break
 
-    for qml_dir in (bundle / "qt6" / "qml", bundle / "PySide6" / "qml"):
+    for qml_dir in (
+        bundle / "qt6" / "qml",
+        bundle / "PySide6" / "qml",
+        bundle / "PySide6" / "Qt" / "qml",
+    ):
         if qml_dir.is_dir():
             os.environ.setdefault("QML_IMPORT_PATH", str(qml_dir))
             os.environ.setdefault("QML2_IMPORT_PATH", str(qml_dir))
@@ -57,12 +61,18 @@ def main():
     app.setWindowIcon(icon)
 
     if getattr(sys, "frozen", False):
-        icon_root = Path(sys._MEIPASS) / "share" / "icons"
+        icon_roots = [
+            Path(sys._MEIPASS) / "share" / "icons",
+            Path(sys._MEIPASS).parent / "Resources" / "share" / "icons",
+        ]
         registered_icons = False
-        for rcc_name in ("icontheme.rcc", "breeze-icons.rcc"):
-            rcc_file = icon_root / rcc_name
-            if rcc_file.is_file():
-                registered_icons |= bool(QResource.registerResource(str(rcc_file), "/breeze"))
+        for icon_root in icon_roots:
+            if not icon_root.is_dir():
+                continue
+            for rcc_name in ("icontheme.rcc", "breeze-icons.rcc"):
+                rcc_file = icon_root / rcc_name
+                if rcc_file.is_file():
+                    registered_icons |= bool(QResource.registerResource(str(rcc_file), "/breeze"))
         if registered_icons:
             QIcon.setThemeSearchPaths([":/"] + QIcon.themeSearchPaths())
             QIcon.setThemeName("breeze")
