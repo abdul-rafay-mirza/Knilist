@@ -26,12 +26,22 @@ def _configure_frozen_runtime():
 
     bundle = Path(sys._MEIPASS)
 
-    for plugin_dir in (bundle / "qt6" / "plugins", bundle / "PySide6" / "plugins"):
+    for plugin_dir in (
+        bundle / "qt6" / "plugins",
+        bundle / "PySide6" / "Qt" / "plugins",
+        bundle / "PySide6" / "plugins",
+    ):
         if plugin_dir.is_dir():
-            os.environ.setdefault("QT_PLUGIN_PATH", str(plugin_dir))
+            # Override (not setdefault): PyInstaller's PySide6 runtime hook
+            # points QT_PLUGIN_PATH at the wheel-style PySide6/plugins path,
+            # which does not exist in the MSYS2-based Windows bundle. That
+            # leaves Qt unable to load imageformat/TLS plugins (cover images
+            # stay blank). On macOS the hook path is already correct and is
+            # simply set to the same directory here.
+            os.environ["QT_PLUGIN_PATH"] = str(plugin_dir)
             platforms = plugin_dir / "platforms"
             if platforms.is_dir():
-                os.environ.setdefault("QT_QPA_PLATFORM_PLUGIN_PATH", str(platforms))
+                os.environ["QT_QPA_PLATFORM_PLUGIN_PATH"] = str(platforms)
             break
 
     for qml_dir in (
@@ -40,8 +50,16 @@ def _configure_frozen_runtime():
         bundle / "PySide6" / "Qt" / "qml",
     ):
         if qml_dir.is_dir():
-            os.environ.setdefault("QML_IMPORT_PATH", str(qml_dir))
-            os.environ.setdefault("QML2_IMPORT_PATH", str(qml_dir))
+            if qml_dir == bundle / "qt6" / "qml":
+                # Windows/MSYS2 layout: override the hook's nonexistent
+                # PySide6/qml path so bundled QML modules are found.
+                os.environ["QML_IMPORT_PATH"] = str(qml_dir)
+                os.environ["QML2_IMPORT_PATH"] = str(qml_dir)
+            else:
+                # macOS .app bundles split QML data across Resources and
+                # Frameworks; preserve the hook's dual path if present.
+                os.environ.setdefault("QML_IMPORT_PATH", str(qml_dir))
+                os.environ.setdefault("QML2_IMPORT_PATH", str(qml_dir))
             break
 
 

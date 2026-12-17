@@ -112,8 +112,8 @@ app = BUNDLE(
     info_plist={
         "CFBundleDisplayName": "Knilist",
         "CFBundleName": "Knilist",
-        "CFBundleShortVersionString": "0.1.4",
-        "CFBundleVersion": "0.1.4",
+        "CFBundleShortVersionString": "0.1.5",
+        "CFBundleVersion": "0.1.5",
         "NSHighResolutionCapable": True,
         "LSMinimumSystemVersion": "15.0",
     },
