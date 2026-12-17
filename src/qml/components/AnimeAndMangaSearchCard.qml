@@ -174,7 +174,7 @@ Kirigami.AbstractCard {
                     width:  16
                     height: 16
                     color:  searchCard.hasScore
-                            ? Kirigami.Theme.highlightColor
+                            ? (Qt.platform.os === "windows" ? "#f5c542" : Kirigami.Theme.highlightColor)
                             : Kirigami.Theme.disabledTextColor
                 }
                 Controls.Label {

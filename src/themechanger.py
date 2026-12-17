@@ -1,5 +1,6 @@
 import sys
 import configparser
+from importlib.resources import files
 from pathlib import Path
 from PySide6.QtGui import QGuiApplication, QPalette, QColor
 from PySide6.QtCore import QObject, Slot, Signal, QStandardPaths, QSettings
@@ -65,8 +66,18 @@ class ThemeChanger(QObject):
         # by shelling out to a system-wide CLI tool.
         theme_map = {}
 
-        for path_str in search_paths:
-            path = Path(path_str)
+        theme_dirs = [Path(p) for p in search_paths]
+
+        # On Windows (and any install without system Plasma color schemes),
+        # use the curated set of Plasma themes bundled with the application.
+        try:
+            bundled_dir = Path(str(files("knilist").joinpath("color-schemes")))
+        except Exception:
+            bundled_dir = None
+        if bundled_dir is not None and bundled_dir.is_dir() and sys.platform != "linux":
+            theme_dirs.append(bundled_dir)
+
+        for path in theme_dirs:
             if not path.exists():
                 continue
 
@@ -76,6 +87,9 @@ class ThemeChanger(QObject):
                     config.read(color_file, encoding="utf-8")
                     name = config.get("General", "Name", fallback=color_file.stem)
                     scheme_id = config.get("General", "ColorScheme", fallback=color_file.stem)
+                    if sys.platform != "linux":
+                        name = name.strip() or color_file.stem
+                        scheme_id = scheme_id.strip() or color_file.stem
                     theme_map[name] = {"id": scheme_id, "path": color_file}
                 except Exception:
                     theme_map[color_file.stem] = {"id": color_file.stem, "path": color_file}

@@ -48,6 +48,24 @@ jobs:
             --workpath build-win/work \
             windows/knilist.spec
 
+      - name: Smoke-test executable
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $env:QT_QUICK_BACKEND = "software"
+          $p = Start-Process -FilePath "build-win\dist\Knilist.exe" -PassThru `
+            -RedirectStandardOutput "build-win\smoke-out.log" `
+            -RedirectStandardError "build-win\smoke-err.log"
+          Start-Sleep -Seconds 20
+          if ($p.HasExited) {
+            Write-Host "Knilist.exe exited early with code $($p.ExitCode)"
+            Get-Content "build-win\smoke-out.log", "build-win\smoke-err.log" -ErrorAction SilentlyContinue
+            exit 1
+          }
+          Write-Host "Knilist.exe launched and stayed running."
+          Stop-Process -Id $p.Id -Force
+          Get-Content "build-win\smoke-out.log", "build-win\smoke-err.log" -ErrorAction SilentlyContinue
+
       - name: Upload executable artifact
         uses: actions/upload-artifact@v4
         with:

@@ -34,6 +34,7 @@ for dylib in glob.glob(os.path.join(KDE_PREFIX, "lib", "*.dylib")):
 
 datas = [
     (os.path.join(STAGE, "qml"), "knilist/qml"),
+    (os.path.join(STAGE, "color-schemes"), "knilist/color-schemes"),
     (os.path.join(PROJECT_ROOT, "icon", "knilist.png"), "knilist/icon"),
     (qml_org_kde, "PySide6/Qt/qml/org/kde"),
 ]
@@ -111,8 +112,8 @@ app = BUNDLE(
     info_plist={
         "CFBundleDisplayName": "Knilist",
         "CFBundleName": "Knilist",
-        "CFBundleShortVersionString": "0.1.2",
-        "CFBundleVersion": "0.1.2",
+        "CFBundleShortVersionString": "0.1.3",
+        "CFBundleVersion": "0.1.3",
         "NSHighResolutionCapable": True,
         "LSMinimumSystemVersion": "15.0",
     },

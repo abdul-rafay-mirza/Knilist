@@ -243,7 +243,7 @@ Kirigami.Dialog {
                                 implicitHeight: Kirigami.Units.gridUnit * 2
                                 contentItem: Controls.Label {
                                     text:  filled ? "★" : "☆"
-                                    color: filled ? Kirigami.Theme.highlightColor
+                                    color: filled ? (Qt.platform.os === "windows" ? "#f5c542" : Kirigami.Theme.highlightColor)
                                                   : Kirigami.Theme.disabledTextColor
                                     font.pixelSize: 26
                                     horizontalAlignment: Text.AlignHCenter

@@ -31,6 +31,7 @@ for dll in glob.glob(os.path.join(MSYS, "bin", "*.dll")):
 
 datas = [
     (os.path.join(STAGE, "qml"), "knilist/qml"),
+    (os.path.join(STAGE, "color-schemes"), "knilist/color-schemes"),
     (os.path.join(PROJECT_ROOT, "icon", "knilist.png"), "knilist/icon"),
     (os.path.join(MSYS, "share", "qt6", "qml"), "qt6/qml"),
     (os.path.join(MSYS, "share", "qt6", "plugins"), "qt6/plugins"),
