@@ -93,16 +93,26 @@ ColumnLayout {
             // source is used, but fall back to whatever facet exists so a
             // card is never emptier than its data — neither source always
             // has every size/facet.
+            readonly property bool _isWindows: Qt.platform.os === "windows"
+            // The Windows Qt bundle cannot decode AVIF/WebP images; animethemes.moe's
+            // SMALL_COVER artist images are AVIF, while LARGE_COVER is JPG/PNG.
+            // Keep Linux's existing selection unchanged.
+            function _isSupportedCover(link) {
+                if (!themeCard._isWindows) return true
+                return !/\.(avif|webp)([?#]|$)/i.test(link || "")
+            }
             readonly property var _primaryArtist: (themeCard.modelData.artists && themeCard.modelData.artists.length > 0)
                 ? themeCard.modelData.artists[0] : null
             readonly property var _artistImages: (themeCard._primaryArtist && themeCard._primaryArtist.images) || []
             readonly property string _artistCoverImage: {
                 if (themeCard._artistImages.length === 0) return ""
-                const small = themeCard._artistImages.find(img => img.facet === "SMALL_COVER")
+                const small = themeCard._artistImages.find(img => img.facet === "SMALL_COVER" && themeCard._isSupportedCover(img.link))
                 if (small) return small.link
-                const large = themeCard._artistImages.find(img => img.facet === "LARGE_COVER")
+                const large = themeCard._artistImages.find(img => img.facet === "LARGE_COVER" && themeCard._isSupportedCover(img.link))
                 if (large) return large.link
-                return themeCard._artistImages[0].link || ""
+                const supported = themeCard._artistImages.find(img => themeCard._isSupportedCover(img.link))
+                if (supported) return supported.link
+                return themeCard._isWindows ? "" : (themeCard._artistImages[0].link || "")
             }
             readonly property string _coverImage: (themeCard.modelData.albumArt || "") !== ""
                 ? themeCard.modelData.albumArt
@@ -144,6 +154,7 @@ ColumnLayout {
                         clip: true
 
                         Image {
+                            id: coverImage
                             anchors.fill: parent
                             source:       themeCard._coverImage
                             fillMode:     Image.PreserveAspectCrop
@@ -157,7 +168,7 @@ ColumnLayout {
                             source:  "media-album-track-symbolic"
                             implicitWidth:  Kirigami.Units.iconSizes.medium
                             implicitHeight: Kirigami.Units.iconSizes.medium
-                            visible: !themeCard._hasCover
+                            visible: !themeCard._hasCover || (themeCard._isWindows && coverImage.status === Image.Error)
                             color:   Kirigami.Theme.disabledTextColor
                         }
                     }
