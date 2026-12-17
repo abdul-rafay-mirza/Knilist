@@ -169,12 +169,9 @@ Kirigami.AbstractCard {
                         onTapped: mangaCard.scoreClicked()
                     }
 
-                    Kirigami.Icon {
-                        source: "starred-symbolic"
-                        width:  16; height: 16
-                        color:  mangaCard.rating > 0
-                                ? (Qt.platform.os === "windows" ? "#f5c542" : Kirigami.Theme.highlightColor)
-                                : Kirigami.Theme.disabledTextColor
+                    RatingStar {
+                        filled:   mangaCard.rating > 0
+                        starSize: 16
                     }
                     Controls.Label {
                         text:  mangaCard.rating > 0

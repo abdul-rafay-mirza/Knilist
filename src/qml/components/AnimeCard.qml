@@ -150,12 +150,9 @@ Kirigami.AbstractCard {
                         onTapped: animeCard.scoreClicked()    // ← emit signal
                     }
 
-                    Kirigami.Icon {
-                        source: "starred-symbolic"
-                        width:  16; height: 16
-                        color:  animeCard.rating > 0
-                                ? (Qt.platform.os === "windows" ? "#f5c542" : Kirigami.Theme.highlightColor)
-                                : Kirigami.Theme.disabledTextColor
+                    RatingStar {
+                        filled:   animeCard.rating > 0
+                        starSize: 16
                     }
                     Controls.Label {
                         text:  animeCard.rating > 0

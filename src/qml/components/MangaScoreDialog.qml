@@ -91,15 +91,10 @@ Kirigami.Dialog {
 
             Repeater {
                 model: 5
-                delegate: Kirigami.Icon {
-                    readonly property bool filled: (index + 1) <= starRow.starValue
-                    source: filled
-                            ? "starred-symbolic"
-                            : "non-starred-symbolic"
-                    width:  32; height: 32
-                    color:  filled
-                            ? (Qt.platform.os === "windows" ? "#f5c542" : Kirigami.Theme.highlightColor)
-                            : (Qt.platform.os === "windows" ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.highlightColor)
+                delegate: RatingStar {
+                    filled:   (index + 1) <= starRow.starValue
+                    outline:  true
+                    starSize: 32
 
                     TapHandler {
                         onTapped: {

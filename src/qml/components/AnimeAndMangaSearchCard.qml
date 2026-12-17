@@ -169,13 +169,9 @@ Kirigami.AbstractCard {
                 // Rating — shows "—" when the show has no votes yet,
                 // same "always visible, dash for empty" convention
                 // AnimeCard uses for the viewer's own score.
-                Kirigami.Icon {
-                    source: "starred-symbolic"
-                    width:  16
-                    height: 16
-                    color:  searchCard.hasScore
-                            ? (Qt.platform.os === "windows" ? "#f5c542" : Kirigami.Theme.highlightColor)
-                            : Kirigami.Theme.disabledTextColor
+                RatingStar {
+                    filled:   searchCard.hasScore
+                    starSize: 16
                 }
                 Controls.Label {
                     text:  searchCard.formattedScore
