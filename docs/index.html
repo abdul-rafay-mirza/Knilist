@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knilist — A sharp AniList desktop client for Linux, Windows &amp; macOS</title>
+  <meta name="description" content="Knilist is an unofficial, open-source AniList desktop client for Linux, Windows and macOS. Track anime and manga, explore characters, staff and studios, and open OP/ED themes in mpv or VLC.">
+  <meta name="theme-color" content="#050b1a">
+  <link rel="canonical" href="https://abdul-rafay-mirza.github.io/Knilist/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Knilist — Your AniList library, sharp and focused.">
+  <meta property="og:description" content="A native Kirigami + Python desktop client for AniList on Linux, Windows and macOS.">
+  <meta property="og:url" content="https://abdul-rafay-mirza.github.io/Knilist/">
+  <meta property="og:image" content="https://abdul-rafay-mirza.github.io/Knilist/assets/knilist-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/knilist.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-wrap">
+        <a class="brand" href="index.html" aria-label="Knilist home">
+          <span class="brand-mark"><img src="assets/knilist.svg" alt="" width="38" height="38"></span>
+          <span>Knilist<small>AniList desktop client</small></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="releases.html">Releases</a>
+          <a href="https://github.com/abdul-rafay-mirza/Knilist" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm btn-desktop" href="releases.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download
+          </a>
+          <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="releases.html">Releases</a>
+        <a href="https://github.com/abdul-rafay-mirza/Knilist" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm btn-block" href="releases.html">Download latest</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Unofficial AniList client · Open source</p>
+            <h1>Your AniList library,<br><span class="gradient-text">sharp and focused.</span></h1>
+            <p class="hero-lead">
+              <strong>Knilist</strong> <span>(kay-nee-list)</span> is a native desktop client for AniList,
+              built with Qt, Kirigami and Python. Track anime and manga, discover new favourites, and
+              keep your whole AniList world close at hand — on Linux, Windows and macOS.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#download">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                Download Knilist
+              </a>
+              <a class="btn btn-ghost" href="releases.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0Z"/><path d="M12 15v3"/><path d="M8 21h8"/></svg>
+                View releases
+              </a>
+            </div>
+            <ul class="hero-meta">
+              <li>Linux · Windows · macOS</li>
+              <li>Native Kirigami UI</li>
+              <li>GPL-3.0 licensed</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <figure class="app-frame">
+              <div class="app-frame-bar">
+                <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="app-frame-title">Knilist — Home</span>
+                <span class="app-frame-title" aria-hidden="true">AniList</span>
+              </div>
+              <img src="assets/screenshots/home_page.webp" alt="Knilist home page showing a user's AniList profile and anime stats" width="1600" height="826" fetchpriority="high">
+            </figure>
+
+            <div class="float-card float-card--top">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span>OP &amp; ED themes<small>mpv / VLC integration</small></span>
+            </div>
+            <div class="float-card float-card--bottom">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.9Z"/></svg>
+              <span>Bundled Plasma themes<small>Breeze · Oxygen · Nordic</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="platform-strip">
+          <span class="platform-strip-label">Available on your desktop</span>
+          <div class="platform-pills">
+            <span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.4-1.3L21 2.7v8.8h-9.6V4.2ZM3 12.6h7.5v7.1L3 18.6v-6Zm8.4 0H21v8.7l-9.6-1.3v-7.4Z"/></svg>
+              Windows
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7c1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6 0-.1-2.5-1-2.6-3.2ZM14.5 5.9c.6-.7 1-1.8.9-2.8-.9 0-2 .6-2.6 1.3-.6.6-1.1 1.7-.9 2.8 1 .1 2-.6 2.6-1.3Z"/></svg>
+              macOS
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              Linux
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Features</p>
+          <h2>Everything your AniList workflow needs.</h2>
+          <p>Knilist keeps the interface native and fast while bringing the details you care about to the surface.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>
+            </div>
+            <h3>Lists that feel alive</h3>
+            <p>Browse your anime and manga lists as interactive cards, update episode and chapter progress, and edit scores without leaving the view.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </div>
+            <h3>Search everything</h3>
+            <p>Find anime, manga, characters, staff, studios and AniList users from one quick search — then jump straight into their pages.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+            </div>
+            <h3>Deep detail pages</h3>
+            <p>Rich pages for anime, manga, characters, staff and studios with descriptions, relations, character lists, tags and external links.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+            </div>
+            <h3>Stay in the loop</h3>
+            <p>See your AniList notifications, follow the people you care about, and browse followers and following profiles in a clean card layout.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <h3>Openings &amp; endings, ready to play</h3>
+            <p>Find OP and ED themes for any anime thanks to animethemes.moe and MusicBrainz cover art, then open them directly in mpv or VLC.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg>
+            </div>
+            <h3>Themed for your desktop</h3>
+            <p>Bundled Plasma color schemes on Windows and macOS, crisp Breeze icons, and a Kirigami interface that feels at home on every platform.</p>
+          </article>
+        </div>
+
+        <div class="tech-strip reveal" aria-label="Built with">
+          <span>PySide6</span>
+          <span>Qt 6</span>
+          <span>Kirigami</span>
+          <span>Kirigami Addons</span>
+          <span>AniList GraphQL</span>
+          <span>animethemes.moe</span>
+          <span>Python</span>
+          <span>Open source</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A closer look</p>
+          <h2>Designed to stay out of your way.</h2>
+          <p>Every screen is built with Qt Quick and Kirigami — sharp typography, comfortable spacing and a native feel. Click any screenshot to open it full size.</p>
+        </div>
+
+        <div class="shots-grid">
+          <button class="shot-card wide reveal" type="button" data-lightbox data-caption="Home — your profile, stats and quick search at a glance.">
+            <img src="assets/screenshots/home_page.webp" alt="Knilist home page with profile banner, avatar, stats and search" width="1600" height="826" loading="lazy">
+            <figcaption>Home <span>Profile overview &amp; quick search</span></figcaption>
+          </button>
+
+          <button class="shot-card reveal" type="button" data-lightbox data-caption="Anime list — filter by status and update progress inline.">
+            <img src="assets/screenshots/anime_list_page.webp" alt="Knilist anime list page with status filters and anime cards" width="1600" height="826" loading="lazy">
+            <figcaption>Anime list <span>Interactive progress cards</span></figcaption>
+          </button>
+
+          <button class="shot-card reveal" type="button" data-lightbox data-caption="Anime page — cover art, metadata, relations, characters and themes.">
+            <img src="assets/screenshots/anime_page.webp" alt="Knilist anime detail page with cover art and information" width="1600" height="826" loading="lazy">
+            <figcaption>Anime page <span>Details, relations &amp; characters</span></figcaption>
+          </button>
+
+          <button class="shot-card reveal" type="button" data-lightbox data-caption="Search — find anime, manga, characters, staff, studios and users.">
+            <img src="assets/screenshots/search_page.webp" alt="Knilist search page with search field and result cards" width="1600" height="826" loading="lazy">
+            <figcaption>Search <span>Anime, manga, staff, studios, users</span></figcaption>
+          </button>
+
+          <button class="shot-card reveal" type="button" data-lightbox data-caption="Opening &amp; ending themes — play or copy links, with album art.">
+            <img src="assets/screenshots/opening_ending_song_in_mpv.webp" alt="Knilist opening and ending themes section with a theme playing in mpv" width="1600" height="813" loading="lazy">
+            <figcaption>OP &amp; ED themes <span>mpv &amp; VLC integration</span></figcaption>
+          </button>
+
+          <button class="shot-card reveal" type="button" data-lightbox data-caption="Profile — stats, favourites and activity in one place.">
+            <img src="assets/screenshots/profile_page.webp" alt="Knilist profile page with stats and favourite media" width="1600" height="826" loading="lazy">
+            <figcaption>Profile <span>Stats, favourites &amp; activity</span></figcaption>
+          </button>
+
+          <button class="shot-card reveal" type="button" data-lightbox data-caption="Character page — appearances, voice actors and biography.">
+            <img src="assets/screenshots/character_page.webp" alt="Knilist character page with character image, biography and appearances" width="1600" height="826" loading="lazy">
+            <figcaption>Character page <span>Appearances &amp; voice actors</span></figcaption>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Download</p>
+          <h2>Pick your platform.</h2>
+          <p>Knilist runs natively on Linux, Windows and macOS. Choose a build below, or browse every release on the releases page.</p>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card featured reveal">
+            <div class="download-card-head">
+              <span class="platform-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.4-1.3L21 2.7v8.8h-9.6V4.2ZM3 12.6h7.5v7.1L3 18.6v-6Zm8.4 0H21v8.7l-9.6-1.3v-7.4Z"/></svg>
+              </span>
+              <div>
+                <h3>Windows</h3>
+                <span class="platform-tag">64-bit portable · Windows 10/11</span>
+              </div>
+            </div>
+            <p>A single-file executable with the Python runtime, Qt, Kirigami and bundled Plasma themes included. No installer needed.</p>
+            <div class="card-spacer"></div>
+            <a class="btn btn-primary btn-block" href="releases.html" data-download="windows">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download for Windows
+            </a>
+            <p class="download-note">Unsigned build — if Windows SmartScreen appears, choose “More info → Run anyway”.</p>
+          </article>
+
+          <article class="download-card reveal">
+            <div class="download-card-head">
+              <span class="platform-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7c1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6 0-.1-2.5-1-2.6-3.2ZM14.5 5.9c.6-.7 1-1.8.9-2.8-.9 0-2 .6-2.6 1.3-.6.6-1.1 1.7-.9 2.8 1 .1 2-.6 2.6-1.3Z"/></svg>
+              </span>
+              <div>
+                <h3>macOS</h3>
+                <span class="platform-tag">Apple Silicon · macOS 15+</span>
+              </div>
+            </div>
+            <p>A ready-to-run <code>Knilist.app</code> bundle delivered as a DMG or zip. Drag it into Applications and launch. No Python or Qt setup required.</p>
+            <div class="card-spacer"></div>
+            <a class="btn btn-ghost btn-block" href="releases.html" data-download="macos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download for macOS
+            </a>
+            <p class="download-note">Unsigned and not notarized — on first launch, right-click the app → Open.</p>
+          </article>
+
+          <article class="download-card reveal">
+            <div class="download-card-head">
+              <span class="platform-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              </span>
+              <div>
+                <h3>Linux</h3>
+                <span class="platform-tag">Arch · Flatpak</span>
+              </div>
+            </div>
+            <p>Install from source on Arch Linux, or grab the Flatpak on any distro with Flathub configured.</p>
+            <div class="card-spacer"></div>
+            <div class="code-block"><code>git clone https://github.com/abdul-rafay-mirza/Knilist.git
+cd Knilist &amp;&amp; bash install.sh</code><button class="copy-btn" type="button" data-copy="git clone https://github.com/abdul-rafay-mirza/Knilist.git &amp;&amp; cd Knilist &amp;&amp; bash install.sh">Copy</button></div>
+            <div class="code-block"><code>flatpak install knilist com.github.abdulrafaymirza.knilist</code><button class="copy-btn" type="button" data-copy="flatpak install knilist com.github.abdulrafaymirza.knilist">Copy</button></div>
+            <p class="download-note">Requires a KDE/Qt 6 desktop environment; see the README for details.</p>
+          </article>
+        </div>
+
+        <div class="downloads-foot reveal">
+          <span class="release-pill"><span class="dot"></span> Latest release: <strong data-latest-version>v0.1.3</strong></span>
+          <span>Looking for older versions or checksums? <a href="releases.html">Browse all releases →</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="callout reveal">
+          <div>
+            <h2>Open source, built in the open.</h2>
+            <p>Knilist is free software under the GPL-3.0 license. Follow development, report issues, or contribute on GitHub.</p>
+          </div>
+          <div class="callout-actions">
+            <a class="btn btn-primary" href="https://github.com/abdul-rafay-mirza/Knilist" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1 .8-.2 1.7-.3 2.5-.3.8 0 1.7.1 2.5.3 1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.4 6.8-5.2 6.8-9.7C22 6.6 17.5 2 12 2Z"/></svg>
+              View on GitHub
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/abdul-rafay-mirza/Knilist/issues" target="_blank" rel="noopener">Report an issue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark"><img src="assets/knilist.svg" alt="" width="38" height="38"></span>
+            <span>Knilist<small>AniList desktop client</small></span>
+          </a>
+          <p>An unofficial, open-source AniList desktop client for Linux, Windows and macOS — crafted with Qt, Kirigami and Python.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#screenshots">Screenshots</a>
+          <a href="releases.html">Releases</a>
+          <a href="index.html#download">Download</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Project</h3>
+          <a href="https://github.com/abdul-rafay-mirza/Knilist" target="_blank" rel="noopener">GitHub repository</a>
+          <a href="https://github.com/abdul-rafay-mirza/Knilist/issues" target="_blank" rel="noopener">Issue tracker</a>
+          <a href="https://github.com/abdul-rafay-mirza/Knilist/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 license</a>
+          <a href="https://github.com/abdul-rafay-mirza/Knilist/blob/main/README.md" target="_blank" rel="noopener">Documentation</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>
+          <a href="https://animethemes.moe" target="_blank" rel="noopener">animethemes.moe</a>
+          <a href="https://mpv.io" target="_blank" rel="noopener">mpv</a>
+          <a href="https://www.videolan.org/vlc/" target="_blank" rel="noopener">VLC</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Abdul Rafay · Knilist is free software under GPL-3.0-or-later.</span>
+        <span>Unofficial AniList client — not affiliated with or endorsed by AniList.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Close screenshot viewer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="lightbox-prev" type="button" aria-label="Previous screenshot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-next" type="button" aria-label="Next screenshot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>
