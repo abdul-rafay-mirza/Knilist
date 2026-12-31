@@ -84,13 +84,17 @@ a = Analysis(
 
 pyz = PYZ(a.pure)
 
+# The installer sets KNILIST_ONEDIR=1 to get a folder build, which starts faster.
+# Without it you get the single-file portable exe.
+ONEDIR = os.environ.get("KNILIST_ONEDIR") == "1"
+
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
-    a.datas,
+    [] if ONEDIR else a.binaries,
+    [] if ONEDIR else a.datas,
     [],
-    exclude_binaries=False,
+    exclude_binaries=ONEDIR,
     name="Knilist",
     debug=False,
     bootloader_ignore_signals=False,
@@ -104,3 +108,13 @@ exe = EXE(
     entitlements_file=None,
     icon=os.path.join(BASE, "knilist.ico"),
 )
+
+if ONEDIR:
+    coll = COLLECT(
+        exe,
+        a.binaries,
+        a.datas,
+        strip=False,
+        upx=False,
+        name="Knilist",
+    )
