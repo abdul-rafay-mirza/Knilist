@@ -39,6 +39,8 @@ jobs:
             mingw-w64-ucrt-x86_64-pyinstaller
 
       - name: Build single-file executable
+        env:
+          TAG: ${{ github.event.release.tag_name }}
         run: |
           mkdir -p build-win/stage/knilist
           cp -r src/. build-win/stage/knilist/
@@ -48,21 +50,28 @@ jobs:
             --workpath build-win/work \
             windows/knilist.spec
 
+          # v0.1.7 -> 0.1.7 (manual runs have no tag, so use the commit hash)
+          VERSION="${TAG#v}"
+          VERSION="${VERSION:-dev-${GITHUB_SHA::7}}"
+          EXE_NAME="Knilist-${VERSION}-windows-x86_64-portable.exe"
+          mv build-win/dist/Knilist.exe "build-win/dist/$EXE_NAME"
+          echo "EXE_NAME=$EXE_NAME" >> "$GITHUB_ENV"
+
       - name: Smoke-test executable
         shell: pwsh
         run: |
           $env:QT_QPA_PLATFORM = "offscreen"
           $env:QT_QUICK_BACKEND = "software"
-          $p = Start-Process -FilePath "build-win\dist\Knilist.exe" -PassThru `
+          $p = Start-Process -FilePath "build-win\dist\$env:EXE_NAME" -PassThru `
             -RedirectStandardOutput "build-win\smoke-out.log" `
             -RedirectStandardError "build-win\smoke-err.log"
           Start-Sleep -Seconds 20
           if ($p.HasExited) {
-            Write-Host "Knilist.exe exited early with code $($p.ExitCode)"
+            Write-Host "$env:EXE_NAME exited early with code $($p.ExitCode)"
             Get-Content "build-win\smoke-out.log", "build-win\smoke-err.log" -ErrorAction SilentlyContinue
             exit 1
           }
-          Write-Host "Knilist.exe launched and stayed running."
+          Write-Host "$env:EXE_NAME launched and stayed running."
           Stop-Process -Id $p.Id -Force
           Get-Content "build-win\smoke-out.log", "build-win\smoke-err.log" -ErrorAction SilentlyContinue
 
@@ -70,11 +79,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Knilist-Windows
-          path: build-win/dist/Knilist.exe
+          path: build-win/dist/${{ env.EXE_NAME }}
 
       - name: Upload executable to release
         if: github.event_name == 'release'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "${{ github.event.release.tag_name }}" build-win/dist/Knilist.exe --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" "build-win/dist/${{ env.EXE_NAME }}" --clobber
