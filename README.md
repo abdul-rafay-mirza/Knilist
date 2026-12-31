@@ -4,7 +4,8 @@
   <img src="icon/knilist.png" width="100" alt="Knilist Icon">
 </p>
 
-> ⚠️ **Warning:** The app is still in active development, so expect missing features and bugs.
+> [!WARNING]
+> The app is still in active development, so expect missing features and bugs.
 
 ## About
 
@@ -70,13 +71,25 @@ Knilist *(pronounced as **kay-nee-list**)* is an Unofficial AniList client for L
 
 ## Installation
 
-### Option A: Windows (prebuilt executable)
+### Option A: Windows
 
-1. Download the latest `Knilist.exe` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest).
+#### **Portable:**
 
-2. Run `Knilist.exe`. No installation or Python is required.
+1. Download the **portable** `.exe` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest).
 
-> **Note:** The Windows executable is unsigned, so Windows SmartScreen may show a warning — choose **More info → Run anyway** if you trust the build. The first launch may take a few seconds while the single-file bundle unpacks itself. To open opening/ending songs, install [MPV](https://mpv.io/) or VLC and make sure it is on your `PATH`.
+2. Run the portable `.exe` as is. No installation or Python is required.
+
+> [!IMPORTANT]
+> The Windows executable is unsigned, so Windows SmartScreen may show a warning — choose **More info → Run anyway** if you trust the build. The first launch may take a few seconds while the single-file bundle unpacks itself. To open opening/ending songs, install [MPV](https://mpv.io/) or VLC and make sure it is on your `PATH`.
+
+#### **Installer (Recommended):**
+
+1. Download the **setup** `.exe` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest).
+
+2. Run the setup `.exe`.
+
+3. Go through the installer wizard.
+
 
 ### Option B: macOS (Apple Silicon)
 
@@ -84,11 +97,12 @@ Knilist *(pronounced as **kay-nee-list**)* is an Unofficial AniList client for L
 
 2. Open the DMG and drag `Knilist.app` into your Applications folder, then launch it. No installation of Python or Qt is required.
 
-> **Notes:** The macOS app currently requires **macOS 15+ on Apple Silicon (arm64)**. It is unsigned/not notarized, so on first launch you may need to right-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security**. To open opening/ending songs, install [MPV](https://mpv.io/) or VLC and make sure it is on your `PATH`.
+> [!IMPORTANT]
+>The macOS app currently requires **macOS 15+ on Apple Silicon (arm64)**. It is unsigned/not notarized, so on first launch you may need to right-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security**. To open opening/ending songs, install [MPV](https://mpv.io/) or VLC and make sure it is on your `PATH`.
 
 ### Option C: Arch Linux (No AUR required)
 
-1. Clone the repository to your local machine in `~/Projects`.
+1. Clone the repository to your local machine in a directory like `~/Projects`.
 
 ```
 cd ~/Projects
@@ -134,7 +148,29 @@ flatpak run com.github.abdulrafaymirza.knilist
 ## Uninstall
 
 ### Windows
-Delete `Knilist.exe`. Your saved AniList login token is stored in Windows Credential Manager under the service name `knilist` if you want to remove it manually.
+
+#### **Portable:**
+
+Delete the portable `.exe` you downloaded.
+
+#### **Installer:**
+
+1. Close Knilist.
+2. Open **Settings → Apps → Installed apps** (**Apps & features** on Windows 10).
+3. Find **Knilist** and choose **Uninstall**.
+
+#### Remove saved data (optional)
+
+Deleting or uninstalling the app leaves your data behind. To remove it too:
+
+- **Login token:** open **Credential Manager → Windows Credentials** and remove the entries that mention `knilist`.
+- **Cached data:** delete the `%APPDATA%\knilist` folder.
+- **Settings:** delete the `HKEY_CURRENT_USER\Software\knilist` key in Registry Editor.
+
+The portable and installed versions share this data, so keep it if you're still using either one.
+
+> [!TIP]
+> You can also uninstall with a third-party tool such as [Revo Uninstaller](https://www.revouninstaller.com/), which can scan for leftover files and registry entries. Your login token in Credential Manager may still need to be removed manually.
 
 ### macOS
 Delete `Knilist.app` from Applications. Your saved AniList login token is stored in your macOS Keychain under the service name `knilist` if you want to remove it manually.
@@ -154,10 +190,21 @@ sudo pacman -R knilist-git
 flatpak uninstall com.github.abdulrafaymirza.knilist
 ```
 
-## Updating:
+## Updating
 
 ### Windows
-Download the newest `Knilist.exe` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest) and replace the old executable.
+
+#### **Portable:**
+
+Download the newest **portable** `.exe` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest), then delete the old one. If you made a shortcut to the old file, update it, since the filename includes the version.
+
+#### **Installer:**
+
+1. Close Knilist.
+2. Download the newest **setup** `.exe` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest).
+3. Run it. It installs over your current version, so you don't need to uninstall first.
+
+Your login and settings are kept.
 
 ### macOS
 Download the newest `Knilist-macOS-arm64.dmg` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest) and replace the old app in Applications.
@@ -167,7 +214,7 @@ Just run (easiest, recommended):
 ```
 bash install.sh
 ```
-or go to the PKGBUILD directory and run
+or go to where `PKGBUILD` is located and run
 ```
 makepkg -si
 ```
@@ -192,7 +239,7 @@ uninstall using:
 pipx uninstall knilist
 ```
 
-Windows and macOS builds are produced with PyInstaller using the spec files in `windows/` and `macos/`, and are also built automatically by GitHub Actions via `.github/workflows/build-windows.yml` and `.github/workflows/build-macos.yml`.
+Windows and macOS builds are produced with PyInstaller using the spec files in `windows/` and `macos/`. The Windows installer is then packaged with [Inno Setup](https://jrsoftware.org/isinfo.php) using `windows/knilist.iss`. GitHub Actions builds them automatically via `.github/workflows/build-windows.yml` (portable), `.github/workflows/build-windows-installer.yml` (installer) and `.github/workflows/build-macos.yml`.
 
 ## Libraries and Assets Used
 - **PySide6, Kirigami, Kirigami Addons**
