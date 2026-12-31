@@ -1547,29 +1547,28 @@ mutation ($staffNameLanguage: UserStaffNameLanguage) {
 # This query gets the direct links for opening and endings for a given anime in video and audio formats
 _OPENING_AND_ENDING_SONGS_QUERY = """
 query ($id: [Int!]) {
-    findAnimeByExternalSite(site: ANILIST, id: $id) {
-        animethemes {
+    filterAnimeByExternalSite(site: ANILIST, id: $id) {
+        themes {
           id
           type
           song {
             title {
               romaji
             }
-            performances {
+            staff {
+              role
+              relevance
+              as
               artist {
-                images {
-                  nodes {
-                    link
-                    facet
-                  }
-                }
-                name {
-                  main
+                name { main }
+                imagesV2 {
+                  link
+                  facet
                 }
               }
             }
           }
-          animethemeentries {
+          entries {
             episodes
             videos {
               nodes {

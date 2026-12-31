@@ -43,13 +43,18 @@ def _flatten_anime_themes(themes: list | None) -> list[dict]:
         song = theme.get("song") or {}
         song_title = (song.get("title") or {}).get("romaji") or ""
 
+        performers = sorted(
+            (s for s in (song.get("staff") or []) if s.get("role") == "Performance"),
+            key=lambda s: s.get("relevance") or 0,
+        )
+
         artists = []
-        for perf in (song.get("performances") or []):
-            artist = perf.get("artist") or {}
+        for staff in performers:
+            artist = staff.get("artist") or {}
             name   = (artist.get("name") or {}).get("main") or ""
             if name:
                 images = []
-                for img in ((artist.get("images") or {}).get("nodes") or []):
+                for img in (artist.get("imagesV2") or []):
                     images.append({
                         "link":  img.get("link", "") or "",
                         "facet": img.get("facet", "") or "",
@@ -60,7 +65,7 @@ def _flatten_anime_themes(themes: list | None) -> list[dict]:
                 })
 
         entries = []
-        for entry in (theme.get("animethemeentries") or []):
+        for entry in (theme.get("entries") or []):
             videos = []
             for video in ((entry.get("videos") or {}).get("nodes") or []):
                 audio = video.get("audio") or {}
@@ -152,9 +157,9 @@ class AnimeThemesService(QObject):
                 if "errors" in body:
                     raise RuntimeError(body["errors"][0]["message"])
 
-                matches = (body.get("data") or {}).get("findAnimeByExternalSite") or []
+                matches = (body.get("data") or {}).get("filterAnimeByExternalSite") or []
                 first   = (matches[0] or {}) if matches else {}
-                themes  = first.get("animethemes") or []
+                themes  = first.get("themes") or []
                 flattened = _flatten_anime_themes(themes)
 
                 self.openingEndingSongsLoaded.emit(anilist_id, json.dumps({
