@@ -82,6 +82,26 @@ a = Analysis(
     optimize=0,
 )
 
+
+# Drop files the app doesn't use. This runs after Analysis so that
+# PyInstaller's dependency scan can't add them back.
+def keep(entry):
+    dest = entry[0].replace("\\", "/")
+    name = dest.rsplit("/", 1)[-1].lower()
+    if name.startswith(("libllvm", "libclang")):  # compiler libraries
+        return False
+    return not dest.startswith((
+        "PySide6/qml/",  # second copy of qt6/qml, which app.py uses
+        "qt6/plugins/qmlls/",  # developer tools
+        "qt6/plugins/qmllint/",
+        "qt6/plugins/qmltooling/",
+        "qt6/plugins/designer/",
+    ))
+
+
+a.binaries = [entry for entry in a.binaries if keep(entry)]
+a.datas = [entry for entry in a.datas if keep(entry)]
+
 pyz = PYZ(a.pure)
 
 # The installer sets KNILIST_ONEDIR=1 to get a folder build, which starts faster.
