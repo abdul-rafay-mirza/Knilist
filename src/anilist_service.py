@@ -120,9 +120,12 @@ def _format_duration(sec: int) -> str:
 
 
 def _next_ep_text(status: str, next_airing: dict | None,
-                  progress: int, total_episodes: int) -> str:
+                  progress: int, total_episodes: int,
+                  media_status: str = "") -> str:
     if status == "COMPLETED":
         return "Finished"
+    if media_status == "NOT_YET_RELEASED":
+        return "TBA"
     if not next_airing:
         if total_episodes > 0:
             behind = total_episodes - progress
@@ -1456,6 +1459,7 @@ class AniListService(QObject):
                         next_airing    = media.get("nextAiringEpisode")
                         progress       = e.get("progress", 0)
                         total_episodes = media.get("episodes") or 0
+                        media_status   = media.get("status", "")
                         title_obj      = media.get("title") or {}
                         title          = title_obj.get("userPreferred") or title_obj.get("english") or title_obj.get("romaji") or ""
                         entries.append({
@@ -1465,7 +1469,7 @@ class AniListService(QObject):
                             "titleRomaji":           title_obj.get("romaji", ""),
                             "mediaType":             media.get("format", "TV"),
                             "cover":                 (media.get("coverImage") or {}).get("large", ""),
-                            "nextEpText":            _next_ep_text(status, next_airing, progress, total_episodes),
+                            "nextEpText":            _next_ep_text(status, next_airing, progress, total_episodes, media_status),
                             "status":                status,
                             "score":                 e.get("score", 0),
                             "progress":              progress,
@@ -1511,6 +1515,7 @@ class AniListService(QObject):
                         next_airing    = media.get("nextAiringEpisode")
                         progress       = e.get("progress", 0)
                         total_episodes = media.get("episodes") or 0
+                        media_status   = media.get("status", "")
                         title_obj      = media.get("title") or {}
                         title          = title_obj.get("userPreferred") or title_obj.get("english") or title_obj.get("romaji") or ""
                         entries.append({
@@ -1520,7 +1525,7 @@ class AniListService(QObject):
                             "titleRomaji":           title_obj.get("romaji", ""),
                             "mediaType":             media.get("format", "TV"),
                             "cover":                 (media.get("coverImage") or {}).get("large", ""),
-                            "nextEpText":            _next_ep_text(status, next_airing, progress, total_episodes),
+                            "nextEpText":            _next_ep_text(status, next_airing, progress, total_episodes, media_status),
                             "status":                status,
                             "score":                 e.get("score", 0),
                             "progress":              progress,

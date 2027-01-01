@@ -289,6 +289,7 @@ query ($userId: Int) {
           id
           title { userPreferred romaji english }
           format
+          status
           episodes
           coverImage { large }
           nextAiringEpisode {
