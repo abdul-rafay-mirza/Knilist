@@ -17,7 +17,7 @@ class About(QObject):
             "displayName": "Knilist",
             "productName": "knilist",
             "componentName": "knilist",
-            "version": "0.1.7",
+            "version": "0.1.8",
             "shortDescription": "A native AniList desktop client built with Python, Qt and Kirigami.",
             "homepage": "https://github.com/abdul-rafay-mirza/Knilist",
             "bugAddress": "https://github.com/abdul-rafay-mirza/Knilist/issues",
