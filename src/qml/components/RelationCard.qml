@@ -62,7 +62,9 @@ Item {
 
                 Controls.Label {
                     Layout.fillWidth: true
-                    text:      root.relationType.charAt(0) + root.relationType.slice(1).toLowerCase()
+                    text: root.relationType.split("_")
+                          .map(w => w.charAt(0) + w.slice(1).toLowerCase())
+                          .join(" ")
                     color:     Kirigami.Theme.highlightColor
                 }
 
@@ -80,7 +82,10 @@ Item {
                 Controls.Label {
                     Layout.fillWidth: true
                     text: {
-                        const fmt = root.format.charAt(0) + root.format.slice(1).toLowerCase()
+                        const fmt = ["TV", "OVA", "ONA"].includes(root.format) ? root.format
+                                    : root.format === "TV_SHORT" ? "TV Short"
+                                    : root.format === "ONE_SHOT" ? "One Shot"
+                                    : root.format.charAt(0) + root.format.slice(1).toLowerCase()
                         const st  = root.status.charAt(0) + root.status.slice(1).replace(/_/g, " ").toLowerCase()
                         return fmt + " · " + st
                     }
