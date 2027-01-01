@@ -90,6 +90,10 @@ def keep(entry):
     name = dest.rsplit("/", 1)[-1].lower()
     if name.startswith(("libllvm", "libclang")):  # compiler libraries
         return False
+    if dest == "share/icons/breeze-icons.rcc":  # same file as icontheme.rcc
+        return False
+    if name in ("tcl86.dll", "tk86.dll"):  # only needed by Tkinter
+        return False
     return not dest.startswith((
         "PySide6/qml/",  # second copy of qt6/qml, which app.py uses
         "qt6/plugins/qmlls/",  # developer tools
