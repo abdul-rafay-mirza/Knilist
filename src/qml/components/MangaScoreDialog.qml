@@ -91,10 +91,12 @@ Kirigami.Dialog {
 
             Repeater {
                 model: 5
-                delegate: RatingStar {
-                    filled:   (index + 1) <= starRow.starValue
-                    outline:  true
-                    starSize: 32
+                delegate: Kirigami.Icon {
+                    source: (index + 1) <= starRow.starValue
+                            ? "starred-symbolic"
+                            : "non-starred-symbolic"
+                    width:  32; height: 32
+                    color:  Kirigami.Theme.highlightColor
 
                     TapHandler {
                         onTapped: {

@@ -169,9 +169,12 @@ Kirigami.AbstractCard {
                         onTapped: mangaCard.scoreClicked()
                     }
 
-                    RatingStar {
-                        filled:   mangaCard.rating > 0
-                        starSize: 16
+                    Kirigami.Icon {
+                        source: "starred-symbolic"
+                        width:  16; height: 16
+                        color:  mangaCard.rating > 0
+                                ? Kirigami.Theme.highlightColor
+                                : Kirigami.Theme.disabledTextColor
                     }
                     Controls.Label {
                         text:  mangaCard.rating > 0
