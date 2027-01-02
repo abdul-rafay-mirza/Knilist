@@ -80,7 +80,7 @@ Knilist *(pronounced as **kay-nee-list**)* is an Unofficial AniList client for L
 2. Run the portable `.exe` as is. No installation or Python is required.
 
 > [!IMPORTANT]
-> The Windows executable is unsigned, so Windows SmartScreen may show a warning — choose **More info → Run anyway** if you trust the build. The first launch may take a few seconds while the single-file bundle unpacks itself. To open opening/ending songs, install [MPV](https://mpv.io/) or VLC and make sure it is on your `PATH`.
+> The Windows executable is unsigned, so Windows SmartScreen may show a warning, choose **More info → Run anyway** if you trust the build. The first launch may take a few seconds while the single-file bundle unpacks itself. To open opening/ending songs, install [MPV](https://mpv.io/) or [VLC](https://www.videolan.org/vlc/) and make sure it is on your `PATH`.
 
 #### **Installer (Recommended):**
 
@@ -98,29 +98,13 @@ Knilist *(pronounced as **kay-nee-list**)* is an Unofficial AniList client for L
 2. Open the DMG and drag `Knilist.app` into your Applications folder, then launch it. No installation of Python or Qt is required.
 
 > [!IMPORTANT]
->The macOS app currently requires **macOS 15+ on Apple Silicon (arm64)**. It is unsigned/not notarized, so on first launch you may need to right-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security**. To open opening/ending songs, install [MPV](https://mpv.io/) or VLC and make sure it is on your `PATH`.
+>The macOS app currently requires **macOS 15+ on Apple Silicon (arm64)**. It is unsigned/not notarized, so on first launch you may need to right-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security**. To open opening/ending songs, install [MPV](https://mpv.io/) or [VLC](https://www.videolan.org/vlc/) and make sure it is on your `PATH`.
 
 ### Option C: Arch Linux (No AUR required)
 
-1. Clone the repository to your local machine in a directory like `~/Projects`.
-
+Run the following command:
 ```
-cd ~/Projects
-```
-```
-git clone https://github.com/abdul-rafay-mirza/Knilist.git
-```
-```
-cd ~/Projects/Knilist
-```
-
-2. Run the install script (recommended)
-```
-bash install.sh
-```
-or alternatively run
-```
-makepkg -si
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/abdul-rafay-mirza/Knilist/HEAD/install.sh)"
 ```
 
 It should now show up in your application launcher as **Knilist**.
@@ -176,13 +160,8 @@ The portable and installed versions share this data, so keep it if you're still 
 Delete `Knilist.app` from Applications. Your saved AniList login token is stored in your macOS Keychain under the service name `knilist` if you want to remove it manually.
 
 ### Arch Linux (pacman)
-To completely uninstall the application, either run the uninstall script (recommended):
 ```
-bash uninstall.sh
-```
-or alternatively, run:
-```
-sudo pacman -R knilist-git
+sudo pacman -Rs knilist-git
 ```
 
 ### Flatpak
@@ -210,13 +189,11 @@ Your login and settings are kept.
 Download the newest `Knilist-macOS-arm64.dmg` from the [Releases page](https://github.com/abdul-rafay-mirza/Knilist/releases/latest) and replace the old app in Applications.
 
 ### Arch
-Just run (easiest, recommended):
+
+Run the installation command again:
+
 ```
-bash install.sh
-```
-or go to where `PKGBUILD` is located and run
-```
-makepkg -si
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/abdul-rafay-mirza/Knilist/HEAD/install.sh)"
 ```
 
 ### Flatpak
