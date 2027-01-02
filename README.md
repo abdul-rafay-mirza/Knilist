@@ -225,14 +225,28 @@ flatpak update com.github.abdulrafaymirza.knilist
 ```
 
 ## Contribution
-Contributors are welcome. The easiest way is via pipx:
+Contributors are welcome. Contributors on Linux can install with pipx, after installing the dependencies through their distro's package manager:
 ```
 pipx install --force --system-site-packages ~/Projects/Knilist
 ```
 The process is just:
 - Make changes
-- run pipx install
+- run `pipx install --force --system-site-packages ~/Projects/Knilist
+`
 - Test changes
+
+> [!TIP]
+Run these 3 commands if `secret-tool search service knilist` shows anything:
+> ```
+> secret-tool clear service knilist username token
+> ```
+> ```
+> secret-tool clear service knilist username user_id
+> ```
+> ```
+> secret-tool clear service knilist username username
+>```
+> This clears all credentials for Knilist from secret service. This will most likely solve any problems related to credential mismatch, errors etc. 
 
 uninstall using:
 ```
